@@ -115,6 +115,7 @@ public:
       raw_mono_value_max_ = 65535;
     }
 
+    RCLCPP_INFO(get_logger(), "Exposure Time %.6f", exposure_time_ms_);
     
     if (exposure_time_ms_ > 0.0 && exposure_time_ms_ * acquisition_rate_hz_ > 990.0) {
       acquisition_rate_hz_ = 990.0 / exposure_time_ms_;
@@ -147,7 +148,7 @@ public:
       const auto topic_base = std::string("/hsi/") + device_name_;
       
       rclcpp::QoS qos(rclcpp::KeepLast(1));
-      qos.best_effort();
+      qos.reliable();
       raw_publisher_ = create_publisher<sensor_msgs::msg::Image>(topic_base + "/raw", qos);
       raw_throttled_publisher_ =
         create_publisher<sensor_msgs::msg::Image>(topic_base + "/raw/throttled", qos);

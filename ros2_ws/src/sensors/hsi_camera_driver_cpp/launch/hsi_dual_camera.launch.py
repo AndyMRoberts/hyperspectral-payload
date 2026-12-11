@@ -6,7 +6,7 @@ from hsi_python_utils import create_run_name_path
 
 
 def _launch_setup(context, *args, **kwargs):
-    run_name_path = create_run_name_path("40ms_exposure")
+    run_name_path = create_run_name_path("10ms_exposure")
 
     vis_node = Node(
         package="hsi_camera_driver_cpp",
@@ -19,7 +19,7 @@ def _launch_setup(context, *args, **kwargs):
                 "acquisition_rate_hz": 0.0,
                 "throttled_rate_hz": 1.0,
                 "device_name": "vis",
-                "exposure_time_ms": 40.0,
+                "exposure_time_ms": 10.0,
                 "gain": 1.0,
                 "test_frame_count": 1000,
                 "camera_start_delay_ms": 1,
@@ -39,7 +39,7 @@ def _launch_setup(context, *args, **kwargs):
                 "acquisition_rate_hz": 0.0,
                 "throttled_rate_hz": 1.0,
                 "device_name": "nir",
-                "exposure_time_ms": 40.0,
+                "exposure_time_ms": 10.0,
                 "gain": 1.0,
                 "test_frame_count": 1000,
                 "camera_start_delay_ms": 2501,
